@@ -1,0 +1,18 @@
+name: Sithuon1292B2
+
+services:
+  admin:
+    build:
+      context: ./admin
+      dockerfile: Dockerfile
+    container_name: Sithuon1292B2_admin
+    ports:
+      - "8008:80"
+
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: Sithuon1292B2_client
+    ports:
+      - "8009:80"
