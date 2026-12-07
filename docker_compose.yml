@@ -20,6 +20,6 @@ services:
   fastapi:
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: fastapi/Dockerfile
     ports:
       - "8123:8000"
