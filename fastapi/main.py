@@ -7,6 +7,7 @@ app = FastAPI()
 def read_root():
     return {"Hello": "World"}
 
-@app.get("/item")
-def read_item(name: str , age: int):
-    return {"Hello": name, "Age": age}
+
+@app.get("/items/{age}/{name}")
+def read_item(age: int, name: str):
+    return {"age": age, "name": name}
