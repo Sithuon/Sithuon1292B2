@@ -22,4 +22,4 @@ services:
       context: .
       dockerfile: Dockerfile
     ports:
-      - "123:8000"
+      - "8123:8000"
