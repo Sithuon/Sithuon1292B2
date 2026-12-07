@@ -4,15 +4,22 @@ services:
   admin:
     build:
       context: ./admin
-      dockerfile: Dockerfile
+      dockerfile: fastapi/Dockerfile
     container_name: Sithuon1292B2_admin
     ports:
-      - "8008:80"
+      - "8008:8000"
 
   client:
     build:
       context: ./client
-      dockerfile: Dockerfile
+      dockerfile: fastapi/Dockerfile
     container_name: Sithuon1292B2_client
     ports:
-      - "8009:80"
+      - "8009:8000"
+
+  fastapi:
+    build:
+      context: ./fastapi
+      dockerfile: Dockerfile
+    ports:
+      - "1234:8000"
