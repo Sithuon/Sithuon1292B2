@@ -1,26 +1,11 @@
 name: Sithuon1292B2
 
 services:
-  postgres:
-    image: postgres:16-alpine
-    environment:
-      POSTGRES_USER: sithuon
-      POSTGRES_PASSWORD: sithuon123
-      POSTGRES_DB: sithuon1292b2
-    ports:
-      - "5432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U sithuon -d sithuon1292b2"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
   admin:
     build:
       context: ./admin
       dockerfile: Dockerfile
+
     ports:
       - "8008:8000"
 
@@ -28,6 +13,7 @@ services:
     build:
       context: ./client
       dockerfile: Dockerfile
+
     ports:
       - "8009:8000"
 
@@ -37,9 +23,3 @@ services:
       dockerfile: fastapi/Dockerfile
     ports:
       - "8123:8000"
-    depends_on:
-      postgres:
-        condition: service_healthy
-
-volumes:
-  postgres_data:
